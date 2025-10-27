@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout | Pet Culture</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      padding: 30px 0;
+      display: flex;
+      justify-content: center;
+      background:
+        linear-gradient(135deg, #ffc107 10%, transparent 10%) top left,
+        linear-gradient(135deg, #ffc107 10%, transparent 10%) 15px top left,
+        linear-gradient(135deg, #ffc107 10%, transparent 10%) 30px top left,
+        linear-gradient(-135deg, #ffc107 10%, transparent 10%) top right,
+        linear-gradient(-135deg, #ffc107 10%, transparent 10%) 15px top right,
+        linear-gradient(-135deg, #ffc107 10%, transparent 10%) 30px top right,
+        linear-gradient(to top right, #ffcc33, white 60%);
+      background-repeat: no-repeat;
+      background-size:
+        20px 20px, 20px 20px, 20px 20px,
+        20px 20px, 20px 20px, 20px 20px,
+        100% 100%;
+      background-blend-mode: multiply;
+    }
+
+    .checkout-container {
+      display: flex;
+      width: 90%;
+      max-width: 1000px;
+      border: 2px solid #ddd;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #fff;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    .checkout-left, .checkout-right {
+      padding: 25px;
+    }
+
+    .checkout-left {
+      flex: 2;
+      border-right: 2px solid #eee;
+      background: #fafafa;
+    }
+
+    .checkout-right {
+      flex: 1;
+      background: #fff;
+      border-left: 2px solid #eee;
+    }
+
+    h3 {
+      color: #333;
+      margin-top: 20px;
+      border-bottom: 1px solid #ddd;
+      padding-bottom: 5px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+
+    label {
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .checkout-summary {
+      border: 1px solid #ddd;
+      padding: 15px;
+      border-radius: 10px;
+      background: #fafafa;
+    }
+
+    .checkout-summary img {
+      width: 70px;
+      border-radius: 6px;
+      border: 1px solid #ddd;
+    }
+
+    .checkout-summary h4 {
+      font-size: 14px;
+      margin: 0;
+      color: #333;
+    }
+
+    .checkout-summary p {
+      margin: 4px 0;
+      font-size: 14px;
+    }
+
+    hr {
+      border: none;
+      border-top: 1px solid #ddd;
+      margin: 10px 0;
+    }
+
+    .total {
+      font-weight: 700;
+      font-size: 18px;
+      text-align: right;
+      margin-top: 10px;
+      color: #333;
+    }
+
+    .checkout-btn {
+      width: 100%;
+      background: #6a4caf;
+      color: white;
+      border: none;
+      padding: 14px;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      margin-top: 15px;
+      transition: background 0.3s;
+    }
+
+    .checkout-btn:hover {
+      background: #5a3da0;
+    }
+
+    .back-btn {
+      display: inline-block;
+      margin-top: 15px;
+      color: #6a4caf;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 14px;
+      transition: color 0.3s;
+    }
+
+    .back-btn:hover {
+      color: #4c2e8b;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="checkout-container">
+    <!-- LEFT SIDE -->
+    <div class="checkout-left">
+      <h3>Contact</h3>
+      <label>Email or Mobile Phone Number</label>
+      <input type="text" placeholder="Enter your email or number">
+
+      <h3>Delivery</h3>
+      <label>Country/Region</label>
+      <select>
+        <option>Philippines</option>
+        <option>United States</option>
+        <option>China</option>
+        <option>Russia</option>
+      </select>
+      <label>First Name</label>
+      <input type="text" placeholder="First Name">
+      <label>Last Name</label>
+      <input type="text" placeholder="Last Name">
+      <label>Address</label>
+      <input type="text" placeholder="Address">
+      <label>City</label>
+      <input type="text" placeholder="City">
+      <label>Postal Code</label>
+      <input type="text" placeholder="Postal Code">
+
+      <h3>Payment</h3>
+      <label><input type="radio" name="payment" checked> Bank Deposit</label><br>
+      <small>BPI Bank — Account Name: Satoshi Nakamoto — 0990-010-145</small><br><br>
+      <label><input type="radio" name="payment"> E-wallet (GCash, PayMaya)</label><br>
+      <label><input type="radio" name="payment"> Money Remittance (LBC, Palawan, Cebuana)</label>
+
+      <button class="checkout-btn">Complete Order</button>
+      <a href="PET SHOP PROJECT.html" class="back-btn">← Back to Home</a>
+    </div>
+
+    <!-- RIGHT SIDE -->
+    <div class="checkout-right">
+      <div class="checkout-summary" id="order-summary">
+        <!-- Product details will appear here -->
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const summary = document.getElementById('order-summary');
+    const selectedProduct = JSON.parse(localStorage.getItem('selectedProduct'));
+    const cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+    function renderSingleProduct(p) {
+      const shipping = 150;
+      const subtotal = p.price * (p.qty || 1);
+      const total = subtotal + shipping;
+
+      summary.innerHTML = `
+        <h3>Your Order</h3>
+        <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
+          <img src="${p.image}" alt="${p.name}">
+          <div>
+            <h4>${p.name}</h4>
+            <p>₱${p.price.toLocaleString()} × ${p.qty || 1}</p>
+          </div>
+        </div>
+        <hr>
+        <p>Subtotal: ₱${subtotal.toLocaleString()}</p>
+        <p>Shipping: ₱${shipping.toLocaleString()}</p>
+        <div class="total">Total: ₱${total.toLocaleString()}</div>
+      `;
+    }
+
+    function renderCart(items) {
+      let subtotal = 0;
+      const shipping = 150;
+      let list = `<h3>Your Order</h3>`;
+
+      items.forEach(item => {
+        const qty = item.qty || 1;
+        const totalItem = item.price * qty;
+        subtotal += totalItem;
+        list += `
+          <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
+            <img src="${item.image || item.img}" alt="${item.name}">
+            <div>
+              <h4>${item.name}</h4>
+              <p>₱${item.price.toLocaleString()} × ${qty}</p>
+            </div>
+          </div>
+        `;
+      });
+
+      const total = subtotal + shipping;
+      list += `
+        <hr>
+        <p>Subtotal: ₱${subtotal.toLocaleString()}</p>
+        <p>Shipping: ₱${shipping.toLocaleString()}</p>
+        <div class="total">Total: ₱${total.toLocaleString()}</div>
+      `;
+      summary.innerHTML = list;
+    }
+
+    // Show Buy Now product first, else show cart
+    if (selectedProduct && selectedProduct.name) {
+      renderSingleProduct(selectedProduct);
+    } else if (cart.length > 0) {
+      renderCart(cart);
+    } else {
+      summary.innerHTML = `
+        <h3>Your Order</h3>
+        <p>No product selected. Please go back and choose a product.</p>
+        <a href="PET SHOP PROJECT.html" class="back-btn">← Back to Home</a>
+      `;
+    }
+  </script>
+</body>
+</html>
